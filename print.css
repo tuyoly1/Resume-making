@@ -1,0 +1,149 @@
+@page {
+  size: A4;
+  margin: 8mm;
+}
+
+@media print {
+  body {
+    background: #fff;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .site-header,
+  .hero,
+  #features,
+  #templates,
+  .workflow,
+  .quote-section,
+  #faq,
+  .site-footer,
+  .studio-toolbar,
+  .studio-sidebar,
+  .section-intro,
+  .preview-meta {
+    display: none !important;
+  }
+
+  .page-shell,
+  .section,
+  .preview-shell,
+  .resume-paper {
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: #fff;
+    box-shadow: none;
+  }
+
+  #studio {
+    margin: 0;
+  }
+
+  .studio-layout {
+    display: block;
+  }
+
+  .preview-shell {
+    position: static;
+    top: auto;
+  }
+
+  .resume-paper,
+  .resume-fit-frame,
+  .resume-fit-content {
+    height: auto !important;
+    min-height: 0 !important;
+    overflow: visible !important;
+  }
+
+  .resume-fit-content {
+    width: 100% !important;
+    transform: none !important;
+    zoom: 1 !important;
+  }
+
+  .resume-office .office-header-top {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 0 !important;
+  }
+
+  .resume-office .office-photo-slot {
+    display: none !important;
+  }
+
+  .resume-office .office-contact-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  }
+
+  .resume-office .office-entry-row-education {
+    grid-template-columns: 28mm minmax(0, 1.25fr) auto minmax(22mm, auto) !important;
+  }
+
+  .resume-office .office-entry-row-standard {
+    grid-template-columns: 28mm minmax(0, 1fr) minmax(30mm, auto) !important;
+  }
+
+  .resume-office .office-entry-row-project {
+    grid-template-columns: 14mm minmax(0, 1fr) minmax(36mm, auto) !important;
+  }
+
+  .resume-office .office-entry-row-simple {
+    grid-template-columns: 28mm minmax(0, 1fr) !important;
+  }
+
+  .resume,
+  .resume-grid,
+  .resume-main,
+  .resume-side,
+  .creative-main,
+  .office-body,
+  .office-section,
+  .office-section-body {
+    break-inside: auto;
+    page-break-inside: auto;
+  }
+
+  .resume-header,
+  .resume-section,
+  .resume-experience,
+  .resume-project,
+  .resume-side-card,
+  .creative-sidebar,
+  .creative-main .resume-section,
+  .office-header,
+  .office-section,
+  .office-entry {
+    break-inside: avoid-page;
+    page-break-inside: avoid;
+  }
+
+  .resume-paper[data-fit-mode="dense"],
+  .resume-paper[data-fit-mode="compact"] {
+    padding: 0;
+  }
+
+  .resume-paper[data-fit-mode="dense"] .resume-header,
+  .resume-paper[data-fit-mode="dense"] .resume-section,
+  .resume-paper[data-fit-mode="compact"] .resume-header,
+  .resume-paper[data-fit-mode="compact"] .resume-section {
+    margin-bottom: 14px;
+    padding-bottom: 14px;
+  }
+
+  .resume-paper[data-fit-mode="dense"] .resume-experience,
+  .resume-paper[data-fit-mode="dense"] .resume-project,
+  .resume-paper[data-fit-mode="compact"] .resume-experience,
+  .resume-paper[data-fit-mode="compact"] .resume-project,
+  .resume-paper[data-fit-mode="compact"] .resume-side-card {
+    padding: 12px;
+  }
+
+  .resume-paper[data-fit-mode="compact"] .office-entry-text,
+  .resume-paper[data-fit-mode="compact"] .resume-project-text,
+  .resume-paper[data-fit-mode="compact"] .resume-meta-text,
+  .resume-paper[data-fit-mode="compact"] .resume-bullet {
+    font-size: 0.8rem;
+    line-height: 1.38;
+  }
+}

@@ -15,7 +15,9 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./print.css" media="print" />
     <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/mammoth@1.10.0/mammoth.browser.min.js"></script>
   </head>
   <body>
     <div class="page-shell">
@@ -42,7 +44,7 @@
             <div class="eyebrow">
               <span>AI 驱动</span>
               <span>实时预览</span>
-              <span>一页导出</span>
+              <span>A4 导出</span>
             </div>
             <h1>把“会写简历”变成一个可视化、可迭代的产品体验。</h1>
             <p class="hero-text">
@@ -362,6 +364,42 @@
                   <span>推荐格式：docx、txt、md、json</span>
                   <span>导入后会自动填充左侧表单</span>
                 </div>
+                <section class="ai-config-card">
+                  <div class="ai-config-head">
+                    <strong>AI 语义导入增强</strong>
+                    <label class="ai-config-toggle">
+                      <input id="enableAiImport" type="checkbox" />
+                      <span>启用</span>
+                    </label>
+                  </div>
+                  <p class="ai-config-copy">
+                    可接入 OpenAI 兼容接口做语义抽取。支持直接粘贴站点首页或 `pricing` 页面地址，系统会自动纠正为标准接口地址。配置仅保存在当前浏览器本地。
+                  </p>
+                  <div class="field-grid ai-config-grid">
+                    <label class="field field-full">
+                      <span>接口地址</span>
+                      <input
+                        id="aiEndpoint"
+                        type="text"
+                        placeholder="https://your-openai-compatible-endpoint/v1/chat/completions"
+                      />
+                    </label>
+                    <label class="field">
+                      <span>模型名</span>
+                      <input id="aiModel" type="text" placeholder="例如：deepseek-chat" />
+                    </label>
+                    <label class="field">
+                      <span>API Key</span>
+                      <input id="aiApiKey" type="password" placeholder="sk-..." />
+                    </label>
+                  </div>
+                  <div class="agent-actions ai-config-actions">
+                    <button class="button button-secondary" id="applyFuturePpoPreset" type="button">FuturePPO 预设</button>
+                    <button class="button button-secondary" id="saveAiConfig" type="button">保存 AI 配置</button>
+                    <button class="button button-ghost" id="clearAiConfig" type="button">清空配置</button>
+                  </div>
+                  <div class="ai-config-status" id="aiConfigStatus">当前未启用 AI 语义导入。</div>
+                </section>
                 <div class="tips-list import-insights" id="importInsights"></div>
               </section>
 
@@ -517,6 +555,11 @@
       </footer>
     </div>
 
+    <script src="./resume_state.js"></script>
+    <script src="./resume_parser.js"></script>
+    <script src="./resume_assistant.js"></script>
+    <script src="./resume_templates.js"></script>
+    <script src="./resume_layout.js"></script>
     <script src="./script.js"></script>
   </body>
 </html>
